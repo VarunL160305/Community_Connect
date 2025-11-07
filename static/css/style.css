@@ -1,0 +1,287 @@
+/* ===== Reset and Base ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: linear-gradient(to right, #f3f4f6, #e0e7ff);
+    padding: 20px;
+    color: #333;
+}
+
+/* ===== Organization Header ===== */
+h2, h1 {
+    text-align: center;
+    color: #2c3e50;
+    margin-bottom: 20px;
+}
+
+/* ===== Top Left Branding ===== */
+body::before {
+    content: "Lions Club Ever Green";
+    position: absolute;
+    top: 15px;
+    left: 20px;
+    font-weight: bold;
+    font-size: 20px;
+    color: #34495e;
+}
+
+/* ===== Form Styling ===== */
+form {
+    background: #ffffff;
+    max-width: 500px;
+    margin: auto;
+    padding: 25px 30px;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    animation: slideIn 0.6s ease-out;
+}
+
+form input[type="text"],
+form input[type="password"],
+form input[type="email"],
+form input[type="date"],
+form input[type="file"],
+form textarea {
+    width: 100%;
+    padding: 10px 15px;
+    margin: 10px 0 20px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    transition: 0.3s ease;
+}
+
+form input:focus,
+form textarea:focus {
+    border-color: #5e72e4;
+    outline: none;
+    box-shadow: 0 0 8px rgba(94, 114, 228, 0.3);
+}
+
+form button {
+    width: 100%;
+    background-color: #5e72e4;
+    color: #fff;
+    padding: 12px;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    transition: 0.3s ease;
+    cursor: pointer;
+}
+
+form button:hover {
+    background-color: #324cdd;
+}
+
+/* ===== Flash Messages ===== */
+.success, .danger, .warning {
+    text-align: center;
+    padding: 10px;
+    border-radius: 5px;
+    margin: 15px auto;
+    max-width: 500px;
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+.success { background-color: #d4edda; color: #1e9d3b; }
+.danger { background-color: #f8d7da; color: #bd1627; }
+.warning { background-color: #fff3cd; color: #d9a918; }
+
+/* ===== Links & Navigation ===== */
+.link-container {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.link-container a {
+    margin: 0 10px;
+    text-decoration: none;
+    color: #5e72e4;
+    font-weight: bold;
+    transition: 0.3s ease;
+}
+
+.link-container a:hover {
+}
+
+/* ===== Service Cards ===== */
+.services-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    flex-direction: column;
+    gap: 25px;
+    margin-top: 30px;
+    align-items: center;
+}
+
+.service-card {
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    width: 340px;
+    overflow: hidden;
+    animation: fadeIn 0.5s ease-in-out;
+    display: flex;
+    flex-direction: column;
+}
+
+.service-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+.service-card img {
+    width: 100%;
+    height: 240px; /* previously 200px */
+    object-fit: cover;
+    padding: 5px;
+}
+
+.service-card .content {
+    padding: 20px;
+}
+
+.service-card h3 {
+    margin-bottom: 10px;
+    color: #2c3e50;
+}
+
+/* ===== Responsive Design ===== */
+@media (max-width: 768px) {
+    form {
+        padding: 20px;
+    }
+
+    .services-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    body::before {
+        font-size: 16px;
+        top: 10px;
+        left: 10px;
+    }
+}
+
+/* ===== Animations ===== */
+@keyframes slideIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+
+a.button-link {
+    display: inline-block;
+    background-color: #5e72e4;
+    color: white !important;
+    padding: 10px 18px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    margin-top: 10px;
+    transition: background 0.3s ease;
+}
+
+a.button-link:hover {
+    background-color: #324cdd;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* Header Bar Styling */
+.header-bar {
+    width: 100%;
+    background: linear-gradient(to right, #2C3E50, #4CA1AF);
+    color: white;
+    padding: 15px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-bar h1 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.header-bar nav a {
+    color: white;
+    margin-left: 20px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.header-bar nav a:hover {
+}
+
+/* ===== Whitelist Table Styling ===== */
+.whitelist-table {
+    margin: 30px auto;
+    border-collapse: collapse;
+    width: 80%;
+    max-width: 600px;
+    box-shadow: 0 0 12px rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+    overflow: hidden;
+    background-color: white;
+}
+
+.whitelist-table th,
+.whitelist-table td {
+    padding: 15px 20px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+    color: #2c3e50;
+}
+
+.whitelist-table th {
+    background-color: #f5f6fa;
+    font-weight: bold;
+}
+
+.whitelist-table td {
+    background-color: #ffffff;
+}
+
+/* Remove form wrapper extra styling */
+.remove-form {
+    margin: 0;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+    display: inline;
+}
+
+/* Remove Button (text only look) */
+.remove-btn {
+    background: rgb(255, 255, 255);
+    border: 1px red solid;
+    color: #e74c3c;
+    font-weight: bold;
+    cursor: pointer;
+    padding: 5px 5px;
+    transition: 0.2s ease;
+}
+
+.remove-btn:hover {
+    color: #c0392b;
+    background-color: rgb(246, 238, 238);
+}

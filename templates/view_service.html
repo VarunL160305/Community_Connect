@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Available Services</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <h2>Available Services</h2>
+    <div class="link-container">
+        <a href="/logout" class="button-link">Logout</a>
+    </div>
+
+    <div class="services-container">
+        {% for s in services %}
+        <div class="service-card">
+            {% if s.image %}
+                <img src="{{ url_for('static', filename='uploads/' + s.image) }}" alt="Service Image">
+            {% endif %}
+            <div class="content">
+                <h3>{{ s.name }}</h3>
+                <p>{{ s.description }}</p>
+                <p><strong>Date:</strong> {{ s.date }}</p> 
+                <p><strong>Time:</strong> {{ s.time }}</p>
+                <p><strong>Location:</strong> {{ s.location }}</p>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</body>
+</html>

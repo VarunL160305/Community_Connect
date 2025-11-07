@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <title>Edit Service</title>
+</head>
+<body>
+    <h2>Edit Service</h2>
+    <form method="POST" enctype="multipart/form-data">
+        <label>Description:</label><br>
+        <textarea name="description" required>{{ service.description }}</textarea><br>
+        <label>Update Image (optional):</label><br>
+        <input type="file" name="image" accept="image/*"><br><br>
+        <button type="submit">Update</button>
+    </form>
+    <div class="link-container">
+        <a href="/dashboard" class="button-link">Back to Dashboard</a>
+    </div>
+</body>
+</html>

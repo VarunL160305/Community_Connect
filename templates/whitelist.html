@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Whitelist Management</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <h2>Manage Whitelist</h2>
+
+    <form method="POST" style="margin-bottom: 20px;">
+        <input type="email" name="email" placeholder="Enter Email to Whitelist" required>
+        <button type="submit">Add</button>
+    </form>
+
+    <hr>
+    <br>
+    <h3 style="display: flex;justify-content: center;">Whitelisted Emails</h3>
+    <table border="1" cellpadding="10" class="whitelist-table">
+        <tr>
+            <th>Email</th>
+            <th>Action</th>
+        </tr>
+        {% for row in emails %}
+        <tr>
+            <td>{{ row.email }}</td>
+            <td>
+                <form method="POST" class="remove-form" action="{{ url_for('delete_whitelist', id=row.id) }}" onsubmit="return confirm('Are you sure you want to remove this email?');">
+                    <button type="submit" class="remove-btn">Remove</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <div class="link-container">
+        <a href="/dashboard" class="button-link">Back to Dashboard</a>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, msg in messages %}
+          <p class="{{ category }}">{{ msg }}</p>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+</body>
+</html>

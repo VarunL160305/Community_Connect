@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Service</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <h2>Add New Service</h2>
+    <form method="POST" enctype="multipart/form-data">
+        <input type="text" name="name" placeholder="Service Name" required><br>
+        <textarea name="description" placeholder="Description" required></textarea><br>
+        <input type="text" name="time" placeholder="Time (e.g., 10 AM - 12 PM)" required><br>
+        <input type="text" name="location" placeholder="Location" required><br>
+        <input type="date" name="date" required><br>
+        <input type="file" name="image" accept="image/*"><br>
+        <button type="submit">Add Service</button>
+    </form>
+    <div class="link-container">
+        <a href="/dashboard" class="button-link">Back to Dashboard</a>
+    </div>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, msg in messages %}
+        <p class="{{ category }}">{{ msg }}</p>
+      {% endfor %}
+    {% endwith %}
+</body>
+</html>
